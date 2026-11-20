@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b39">
+<meta name="description" content="Pass the Ball! An interactive 60-category game show for senior groups. Built for iPad and TV.">
+<title>Pass the Ball! — 60 Fun Categories</title>
+<style>
+:root{--navy:#101b39;--navy2:#172853;--cream:#fff8e9;--yellow:#ffd76c;--blue:#54d9ea;--pink:#f79db8;--mint:#9af6d6;--text:#fff9e8;--thin:rgba(255,255,255,.18)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--navy)}
+body{background:radial-gradient(ellipse at 15% 15%,#25416b 0,transparent 38%),radial-gradient(ellipse at 80% 80%,#3b2355 0,transparent 35%),#101b39}
+button{font:inherit;touch-action:manipulation;cursor:pointer}button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}.app{height:100dvh;min-height:620px;max-width:1600px;margin:auto;padding:18px 24px 16px;display:flex;flex-direction:column;gap:13px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}.brand{display:flex;align-items:center;gap:13px}.logo{display:grid;place-items:center;width:55px;height:55px;border:3px solid var(--yellow);border-radius:50%;background:#263968;font-size:29px;box-shadow:0 0 0 5px rgba(255,215,108,.12)}.brand small{font-size:11px;letter-spacing:2.7px;color:var(--mint);font-weight:900}.brand h1{font-family:Georgia,serif;font-weight:900;font-style:italic;font-size:clamp(28px,3.2vw,47px);letter-spacing:-1.5px;margin:0;line-height:1}.topright{display:flex;align-items:center;gap:9px}.pill{border:1px solid var(--thin);border-radius:30px;padding:8px 13px;background:#ffffff0b;font-size:14px;font-weight:850;white-space:nowrap}.tiny{color:#d1ddf1;font-size:12px}.smallbtn{padding:10px 15px;background:#ffffff12;border:1px solid var(--thin);color:var(--text);font-weight:800;border-radius:13px;font-size:16px}
+.track{height:9px;background:#ffffff19;border-radius:20px;overflow:hidden;flex-shrink:0}.track>span{height:100%;width:0;display:block;background:linear-gradient(90deg,var(--blue),var(--yellow));border-radius:20px;transition:width .25s}
+.roundnav{display:flex;gap:8px;flex-shrink:0}.roundbtn{flex:1;min-width:0;border:1px solid var(--thin);background:#172448;color:#d9e2fc;padding:9px 5px;border-radius:12px;font-size:12px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.roundbtn.active{color:#132245;background:var(--yellow);border-color:var(--yellow)}
+.stage{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(260px,.9fr);gap:15px;flex:1;min-height:0}
+.hero{min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-radius:24px;border:2px solid #fff5d150;background:radial-gradient(circle at 15% 15%,#26477d 0,transparent 35%),radial-gradient(circle at 88% 83%,#412a6a 0,transparent 35%),linear-gradient(140deg,#162953,#162144 80%);box-shadow:inset 0 0 0 9px #ffffff08,0 14px 30px #0003;padding:18px 26px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✦";position:absolute;font-size:40px;color:#ffe29e5c}.hero:before{top:20px;left:25px}.hero:after{right:28px;bottom:15px}
+.roundlabel{border-radius:30px;background:#f7dfb319;padding:10px 17px;border:1px solid #ffecb84f;color:var(--yellow);font-weight:950;letter-spacing:2px;text-transform:uppercase;font-size:12px}.eyebrow{text-transform:uppercase;color:var(--mint);font-size:clamp(13px,1.35vw,18px);font-weight:900;letter-spacing:2.5px;margin-top:22px}.prompt{font-family:Georgia,serif;font-size:clamp(37px,4.8vw,75px);font-weight:900;line-height:1.13;max-width:910px;text-wrap:balance;margin:12px 0 15px;text-shadow:0 4px 0 #0002}.ball{width:88px;height:88px;border-radius:100%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff9d6,#ffd775 60%,#ef965a);color:#1b3053;box-shadow:0 12px 0 #0002,0 0 0 7px #fff2;transform:rotate(-15deg);font-size:46px;flex-shrink:0}.hint{font-size:clamp(16px,1.8vw,22px);font-weight:750;color:#f1e7d4;line-height:1.3;max-width:850px;margin-top:22px}.number{font-weight:900;letter-spacing:1px;color:#bfe8f5;font-size:14px;margin-top:18px}
+.panel{display:flex;flex-direction:column;gap:10px;min-height:0}
+.sidecard{border:1px solid var(--thin);border-radius:20px;padding:15px;background:#1a2d56d9}
+.sidehead{font-size:13px;font-weight:950;letter-spacing:1.9px;color:var(--blue);text-transform:uppercase;margin-bottom:10px}.bigaction{background:var(--yellow);color:#14234c;border:0;border-radius:16px;min-height:74px;padding:15px;font-size:clamp(22px,2.25vw,30px);font-weight:1000;width:100%;box-shadow:0 6px 0 #b68337;letter-spacing:-.3px}
+.secondary{background:#263f69;color:#fff;border:1px solid #7283ae;border-radius:13px;padding:12px 10px;font-size:16px;font-weight:850;min-height:48px}
+.row{display:flex;gap:9px}.row>*{flex:1;min-width:0}.scorebox{display:flex;justify-content:space-between;align-items:center;gap:10px}.scorebox b{font-size:18px}.score{font-size:38px;color:var(--yellow);font-weight:1000;min-width:40px;text-align:center}.scorebuttons{display:flex;gap:8px}.scorebuttons button{font-size:23px;font-weight:950;border-radius:12px;color:#14314b;background:var(--mint);border:0;width:53px;height:48px}.scorebuttons button:first-child{background:#b8c4de}
+.timerrow{display:flex;align-items:center;gap:9px}.clock{font-size:38px;font-weight:1000;letter-spacing:-1px;color:var(--yellow);min-width:95px;font-variant-numeric:tabular-nums}.clock.urgent{color:var(--pink)}.timerrow .secondary{padding:10px 8px;min-height:45px;font-size:14px}.examples{color:#f4ecce;font-weight:750;line-height:1.4;font-size:16px;min-height:40px}.examples strong{color:var(--mint)}.guide{font-size:14px;line-height:1.4;color:#e1e5f1}.guide strong{color:var(--yellow)}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-shrink:0;color:#c4d1e8;font-size:13px}.bottom button{color:#f9e1b3;background:none;border:0;text-decoration:underline;font-size:14px;font-weight:750}.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);color:#142746;background:#fff5d8;box-shadow:0 8px 50px #0006;padding:14px 25px;border-radius:14px;font-weight:900;z-index:9}
+.start{position:fixed;inset:0;background:#07162fe8;z-index:8;display:grid;place-items:center;padding:22px}.welcome{width:min(650px,100%);background:linear-gradient(145deg,#223d70,#142447);border:2px solid #ffd76c8c;border-radius:26px;padding:32px;box-shadow:0 22px 80px #0007;text-align:center}.welcome .ball{margin:auto;width:96px;height:96px}.welcome h2{font:900 clamp(40px,6vw,62px) Georgia,serif;color:var(--yellow);margin:20px 0 10px}.welcome p{font-size:19px;line-height:1.45;color:#f6f2e6}.welcome .bigaction{margin-top:18px}.welcome small{color:#d0dcfa;display:block;margin-top:12px}
+@media(max-height:830px){.app{padding:10px 14px;gap:8px}.logo{width:45px;height:45px;font-size:24px}.top{min-height:49px}.brand h1{font-size:30px}.brand small{font-size:9px}.pill{padding:7px 10px;font-size:12px}.roundbtn{padding:8px 4px;font-size:11px}.stage{gap:10px}.hero{padding:12px 18px}.eyebrow{margin-top:12px}.prompt{font-size:clamp(35px,4.5vw,58px);margin:8px 0}.ball{width:65px;height:65px;font-size:33px}.hint{font-size:17px;margin-top:13px}.number{margin-top:10px;font-size:12px}.sidecard{padding:10px 13px}.panel{gap:7px}.sidehead{margin-bottom:6px;font-size:11px}.bigaction{min-height:58px;font-size:23px}.secondary{min-height:39px;padding:8px;font-size:14px}.clock{font-size:29px}.score{font-size:30px}.scorebuttons button{height:37px;width:43px;font-size:20px}.examples{font-size:14px;min-height:20px}.guide{font-size:12px}.bottom{font-size:11px}}
+@media(max-width:850px){.app{min-height:0;overflow:auto;height:auto;min-height:100dvh}.stage{grid-template-columns:1fr;display:flex;flex-direction:column}.hero{min-height:380px;flex:1}.panel{display:grid;grid-template-columns:1fr 1fr;gap:9px}.panel>.wide{grid-column:1/-1}.prompt{font-size:clamp(42px,7.5vw,66px)}.roundnav{overflow:auto}.roundbtn{flex:0 0 auto;min-width:140px}.bottom{flex-wrap:wrap}}
+@media(min-width:851px) and (max-height:690px){.guide-card{display:none}.hero .hint{margin-top:8px}.hero .eyebrow{margin-top:8px}}
+@media(max-width:600px){.brand h1{font-size:24px}.pill{display:none}.topright .smallbtn{font-size:13px;padding:8px}.hero{min-height:340px}.panel{grid-template-columns:1fr}.roundnav{gap:6px}.roundbtn{min-width:120px}.hero .ball{width:58px;height:58px;font-size:29px}.prompt{font-size:39px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="brand"><div class="logo">🏐</div><div><small>THE GREAT BRAIN CHALLENGE</small><h1>Pass the Ball!</h1></div></div>
+  <div class="topright"><span class="pill" id="progressText">CATEGORY 1 OF 60</span><button class="smallbtn" id="soundBtn" title="Toggle sound">♫ Sound On</button><button class="smallbtn" id="fullBtn" title="Fullscreen">⛶ Fullscreen</button></div>
+ </header>
+ <div class="track"><span id="progressBar"></span></div>
+ <nav class="roundnav" aria-label="Choose a round" id="rounds"></nav>
+ <main class="stage">
+  <section class="hero" aria-live="polite">
+   <div class="roundlabel" id="roundLabel">ROUND ONE</div>
+   <div class="eyebrow">NAME ONE THING THAT FITS THIS CATEGORY</div>
+   <div class="prompt" id="prompt">Name a breakfast food!</div>
+   <div class="ball">🏐</div>
+   <div class="hint" id="subprompt">Say an answer, then gently pass the ball. No repeats!</div>
+   <div class="number" id="numDisplay">CATEGORY 01 / 60</div>
+  </section>
+  <aside class="panel">
+   <section class="sidecard wide"><div class="sidehead">Keep the ball rolling</div><button class="bigaction" id="nextBtn">NEXT CATEGORY →</button><div class="row" style="margin-top:10px"><button class="secondary" id="prevBtn">← Back</button><button class="secondary" id="surpriseBtn">🎲 Surprise Me</button></div></section>
+   <section class="sidecard"><div class="sidehead">⏱ Optional timer</div><div class="timerrow"><span class="clock" id="clock">0:30</span><button class="secondary" id="timerBtn">▶ Start</button><button class="secondary" id="resetTimerBtn">↻</button></div><div class="row" style="margin-top:10px"><button class="secondary" id="shortTimer">30 sec</button><button class="secondary" id="longTimer">60 sec</button></div></section>
+   <section class="sidecard"><div class="sidehead" id="scoreHead">🎉 Group points</div><div class="scorebox"><b id="teamName">Everybody</b><span class="score" id="score1">0</span><div class="scorebuttons"><button id="minus1" aria-label="Remove point">−</button><button id="plus1" aria-label="Add point">+</button></div></div><div class="scorebox" id="team2Row" hidden><b>Team B</b><span class="score" id="score2">0</span><div class="scorebuttons"><button id="minus2" aria-label="Remove team B point">−</button><button id="plus2" aria-label="Add team B point">+</button></div></div></section>
+   <section class="sidecard wide"><div class="sidehead">Host-only answer ideas</div><div id="examples" class="examples" hidden></div><button id="examplesBtn" class="secondary" style="width:100%">👀 Show example answers</button></section>
+   <section class="sidecard wide guide-card"><div class="guide"><strong>How to play:</strong> Everyone stays seated. Choose a category, then gently pass or roll a soft ball. Each person names something that fits. No repeats within that category. Help each other; no elimination.</div></section>
+  </aside>
+ </main>
+ <footer class="bottom"><span>60 categories • 6 rounds • Made for iPad, TV &amp; a full hour of smiles</span><span><button id="modeBtn">Switch to two teams</button> · <button id="restartBtn">Restart all 60</button></span></footer>
+</div>
+<div class="start" id="startLayer">
+ <section class="welcome">
+  <div class="ball">🏐</div><h2>Pass the Ball!</h2>
+  <p>60 fun categories in 6 big rounds.<br>Back in the Day • Funny &amp; Unexpected • Great American Challenge • and more!</p>
+  <p style="font-size:16px">Gather everyone in a seated circle. Name one answer, pass the ball, and keep it rolling!</p>
+  <button class="bigaction" id="startBtn">LET'S PLAY! →</button>
+  <small>Large print • No elimination • Optional timer • One or two teams</small>
+ </section>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script>
+(function(){
+'use strict';
+const names=['Easy Warm-Up','Back in the Day','Funny & Unexpected','Great American Challenge','Food, Fun & Everyday Life','Grand Finale'];
+const rows=[
+['Name a fruit!','Apple • Orange • Banana'],
+['Name a breakfast food!','Pancakes • Eggs • Oatmeal'],
+['Name a flower!','Rose • Daisy • Tulip'],
+['Name a farm animal!','Horse • Cow • Sheep'],
+['Name something found in a kitchen!','Toaster • Spatula • Refrigerator'],
+['Name a U.S. state!','Oregon • Arizona • Georgia'],
+['Name something you bring to the beach!','Towel • Sunscreen • Beach ball'],
+['Name a famous singer!','Elvis Presley • Nat King Cole • Ella Fitzgerald'],
+['Name a kind of pie!','Apple • Cherry • Pecan'],
+['Name a classic movie star!','Audrey Hepburn • Cary Grant • John Wayne'],
+['Name a TV show from the 1950s or 1960s!','I Love Lucy • Gunsmoke • The Andy Griffith Show'],
+['Name something you could buy at the five-and-dime!','Candy • Buttons • Sewing thread'],
+['Name a song you might hear on an old jukebox!','Jailhouse Rock • Rock Around the Clock • At the Hop'],
+['Name something people used before cell phones!','Telephone booth • Address book • Pager'],
+['Name a household chore you did growing up!','Washing dishes • Sweeping • Hanging laundry'],
+['Name a popular dance from the old days!','The Twist • Jitterbug • Waltz'],
+['Name a Saturday-morning cartoon!','Looney Tunes • The Flintstones • The Jetsons'],
+['Name something you remember about drive-in movies!','Car speakers • Popcorn • Big outdoor screen'],
+['Name a candy you loved as a child!','Taffy • Tootsie Roll • Necco Wafers'],
+['Name a classic car from the 1950s or 1960s!','Chevrolet Bel Air • Ford Thunderbird • Volkswagen Beetle'],
+['Name something you should NEVER bring to a wedding!','Muddy boots • A barking dog • A marching band'],
+['Invent a terrible name for a restaurant!','The Soggy Spoon • Mystery Meat Cafe • Burnt Toast'],
+['Name something you would hate finding in your bed!','A frog • Crumbs • A pair of wet socks'],
+['Name an animal that would make a terrible roommate!','Skunk • Elephant • Rooster'],
+['Give a funny excuse for being late!','My cat hid my shoes • A turtle blocked the road • I forgot what day it was'],
+['Name something NOT to say on a first date!','You remind me of my dentist • Can you pay for both of us? • I forgot your name'],
+['Name the worst food to eat on a first date!','Extra-garlic onions • Spaghetti with no napkin • Very messy ribs'],
+['Name something you should not shout in a library!','Bingo! • Is anybody awake? • I won the lottery!'],
+['Name something surprising to find in a purse or pocket!','A rubber duck • An old potato • A toy dinosaur'],
+['If you won a million dollars, name something silly you might buy!','A gold bathtub • A giant hat • A pet llama'],
+['Name a state that begins with M!','Maine • Michigan • Minnesota'],
+['Name a city in Washington state!','Seattle • Tacoma • Spokane'],
+['Name an American national park!','Yellowstone • Mount Rainier • Grand Canyon'],
+['Name a U.S. president!','Abraham Lincoln • John F. Kennedy • Theodore Roosevelt'],
+['Name a famous American landmark!','Statue of Liberty • Golden Gate Bridge • Mount Rushmore'],
+['Name an American sports team!','Seattle Mariners • Philadelphia Phillies • New York Yankees'],
+['Name something you would find on a farm!','Tractor • Barn • Hay bale'],
+['Name an invention that changed American life!','Airplane • Automobile • Television'],
+['Name an occupation starting with D!','Dentist • Doctor • Detective'],
+['Name an important event in American history!','Moon landing • Declaration of Independence • Civil Rights Movement'],
+['Name a dessert people bring to a picnic!','Brownies • Apple pie • Cookies'],
+['Name a comforting soup!','Tomato • Chicken noodle • Vegetable'],
+['Name something sold in a hardware store!','Hammer • Light bulb • Paintbrush'],
+['Name something you keep in the refrigerator!','Milk • Butter • Lettuce'],
+['Name a vegetable that starts with C!','Carrot • Cabbage • Cauliflower'],
+['Name something you pack for a vacation!','Socks • Toothbrush • Camera'],
+['Name a favorite hobby!','Gardening • Knitting • Fishing'],
+['Name a classic board game!','Monopoly • Scrabble • Checkers'],
+['Name a musical instrument!','Piano • Trumpet • Violin'],
+['Name something yellow!','Lemon • School bus • Sunflower'],
+['Name a classic movie made before 1970!','Singin’ in the Rain • Casablanca • Mary Poppins'],
+['Name a famous person with the last name Williams!','Robin Williams • Tennessee Williams • Hank Williams'],
+['Name a nickname for a U.S. state!','The Evergreen State • The Sunshine State • The Lone Star State'],
+['Name a famous song from the 1960s!','My Girl • Stand by Me • Respect'],
+['Name a movie musical!','The Sound of Music • West Side Story • The Wizard of Oz'],
+['Name something that can fly!','Bird • Airplane • Kite'],
+['Name a place to visit in Washington!','Pike Place Market • Mount Rainier • Olympic National Park'],
+['Name a classic cartoon character!','Bugs Bunny • Popeye • Yogi Bear'],
+['Name a famous 1960s singer!','Aretha Franklin • Sam Cooke • Diana Ross'],
+['Name something that always makes you smile!','A good joke • Family • Favorite music']
+];
+const categories=rows.map((r,i)=>({i:i,round:Math.floor(i/10),prompt:r[0],examples:r[1]}));
+const $=id=>document.getElementById(id);const KEY='pass-ball-retro-v1';
+let state={index:0,order:categories.map(x=>x.i),score1:0,score2:0,mode:1,seconds:30,remaining:30,playing:false,sound:true,started:false};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<60&&Array.isArray(saved.order)&&saved.order.length===60){state={...state,...saved,playing:false}}}catch(e){}
+let ticker=null;let toastTimer=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({...state,playing:false}))}catch(e){}}
+function ping(win){if(!state.sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const c=ping.ctx||(ping.ctx=new AC());if(c.state==='suspended')c.resume();const ns=win?[523,659,784]:[660];ns.forEach((hz,i)=>{const osc=c.createOscillator();const g=c.createGain();const t=c.currentTime+i*.11;osc.type='sine';osc.frequency.value=hz;osc.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.05,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+.23);osc.start(t);osc.stop(t+.25)})}catch(e){}}
+function toast(s){const e=$('toast');e.textContent=s;e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.hidden=true,2600)}
+function stop(){state.playing=false;clearInterval(ticker);ticker=null}
+function show(){let cat=categories[state.order[state.index]];$('prompt').textContent=cat.prompt;$('roundLabel').textContent='ROUND '+(cat.round+1)+' · '+names[cat.round];$('numDisplay').textContent='CATEGORY '+String(state.index+1).padStart(2,'0')+' / 60';$('progressText').textContent='CATEGORY '+(state.index+1)+' OF 60';$('progressBar').style.width=(state.index+1)/60*100+'%';$('score1').textContent=state.score1;$('score2').textContent=state.score2;$('teamName').textContent=state.mode===1?'Everybody':'Team A';$('scoreHead').textContent=state.mode===1?'🎉 Group points':'🏆 Team scores';$('team2Row').hidden=state.mode===1;$('modeBtn').textContent=state.mode===1?'Switch to two teams':'Switch to one team';$('soundBtn').textContent=state.sound?'♫ Sound On':'♫ Sound Off';$('prevBtn').disabled=state.index===0;$('clock').textContent='0:'+String(state.remaining).padStart(2,'0');$('clock').classList.toggle('urgent',state.remaining<=10);$('timerBtn').textContent=state.playing?'❚❚ Pause':'▶ Start';$('examples').hidden=true;$('examplesBtn').textContent='👀 Show example answers';$('examples').innerHTML='<strong>Possible answers:</strong> '+cat.examples.replace(/&/g,'&amp;').replace(/</g,'&lt;');$('rounds').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===cat.round));$('startLayer').hidden=state.started;save()}
+function go(i){if(i<0||i>=60)return;stop();state.index=i;state.remaining=state.seconds;show();ping(false)}
+$('rounds').innerHTML=names.map((n,i)=>'<button class="roundbtn" data-round="'+i+'" title="'+n+'"> '+(i+1)+'. '+n+'</button>').join('');
+$('rounds').addEventListener('click',e=>{const b=e.target.closest('[data-round]');if(b)go(Number(b.dataset.round)*10)});
+$('nextBtn').onclick=()=>{if(state.index===59){toast('All 60 categories played! Great job!');ping(true);return}go(state.index+1)};
+$('prevBtn').onclick=()=>go(state.index-1);
+$('surpriseBtn').onclick=()=>{const remaining=[];const used=new Set(state.order.slice(0,state.index+1));for(let i=0;i<60;i++)if(!used.has(i))remaining.push(i);if(!remaining.length){toast('All categories played!');return}const j=state.index+1;if(j>=60)return;const pick=remaining[Math.floor(Math.random()*remaining.length)];const at=state.order.indexOf(pick);[state.order[j],state.order[at]]=[state.order[at],state.order[j]];go(j);toast('Surprise category! 🎉')};
+$('plus1').onclick=()=>{state.score1++;show();ping(true)};$('minus1').onclick=()=>{state.score1=Math.max(0,state.score1-1);show()};$('plus2').onclick=()=>{state.score2++;show();ping(true)};$('minus2').onclick=()=>{state.score2=Math.max(0,state.score2-1);show()};
+$('modeBtn').onclick=()=>{state.mode=state.mode===1?2:1;show()};
+$('examplesBtn').onclick=()=>{const v=$('examples');v.hidden=!v.hidden;$('examplesBtn').textContent=v.hidden?'👀 Show example answers':'🙈 Hide example answers'};
+$('shortTimer').onclick=()=>{stop();state.seconds=30;state.remaining=30;show()};$('longTimer').onclick=()=>{stop();state.seconds=60;state.remaining=60;show()};
+$('timerBtn').onclick=()=>{if(state.playing){stop();show();return}if(state.remaining<=0)state.remaining=state.seconds;state.playing=true;$('timerBtn').textContent='❚❚ Pause';ticker=setInterval(()=>{state.remaining=Math.max(0,state.remaining-1);$('clock').textContent=(state.remaining>=60?'1:':'0:')+String(state.remaining%60).padStart(2,'0');$('clock').classList.toggle('urgent',state.remaining<=10);if(state.remaining===0){stop();ping(true);toast('Time! Pass the ball to someone new.');$('timerBtn').textContent='▶ Start'}save()},1000)};
+$('resetTimerBtn').onclick=()=>{stop();state.remaining=state.seconds;show()};
+$('soundBtn').onclick=()=>{state.sound=!state.sound;show();if(state.sound)ping(false)};
+$('fullBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(e){toast('For a larger display, use Safari landscape mode.')}};
+$('startBtn').onclick=()=>{state.started=true;show();ping(true)};
+$('restartBtn').onclick=()=>{if(!confirm('Restart all 60 categories and reset scores?'))return;stop();state={...state,index:0,order:categories.map(x=>x.i),score1:0,score2:0,remaining:state.seconds,started:true};show()};
+document.addEventListener('keydown',e=>{if(e.target.closest('button'))return;if(e.code==='ArrowRight'){e.preventDefault();$('nextBtn').click()}if(e.code==='ArrowLeft'){e.preventDefault();$('prevBtn').click()}});
+show();
+})();
+</script>
+</body>
+</html>
